@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DHI Consultancy — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/layout.css">
+</head>
+
+<body>
+  <div class="layout" id="appRoot">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">DHI Consultancy</div>
+          <small class="tag">Recruitment Suite</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a id="navDashboard" href="dashboard.html"><span class="icon">🏠</span><span class="label">Dashboard</span></a>
+        <a id="navJobs" href="jobs.html"><span class="icon">🧾</span><span class="label">Jobs</span></a>
+        <a id="navCandidates" href="candidates.html"><span class="icon">👥</span><span
+            class="label">Candidates</span></a>
+        <a id="navViewApps" href="view-applications.html"><span class="icon">👁️</span><span class="label">
+            Applications</span></a>
+        <a id="navInterviews" href="interviews.html"><span class="icon">🗓️</span><span
+            class="label">Interviews</span></a>
+        <a id="navReports" href="reports.html"><span class="icon">📊</span><span class="label">Reports</span></a>
+      </nav>
+    </aside>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <button class="toggle" id="btnCollapse" title="Collapse sidebar">≡</button>
+
+      <div class="search">
+        <span>🔎</span>
+        <input id="globalSearch" placeholder="Search applications, candidates, jobs..." />
+      </div>
+
+      <div class="h-actions">
+        <!-- Notifications -->
+        <button class="h-btn" id="btnBell">
+          🔔 Notifications
+          <span class="badge" id="bellBadge">3</span>
+          <div class="menu" id="menuBell">
+            <div class="mi"><span class="m-ico">🕒</span>Interview today — Sanjana A</div>
+            <div class="mi"><span class="m-ico">📥</span>New application — Manisha G</div>
+            <div class="mi"><span class="m-ico">✅</span>Offer accepted — Shafeek</div>
+          </div>
+        </button>
+
+        <!-- Admin -->
+        <button class="h-btn" id="btnAdmin">
+          🛠️ Admin
+          <div class="menu" id="menuAdmin">
+            <a class="mi" href="recruiters.html"><span class="m-ico">🧑‍💼</span>Recruiters</a>
+            <a class="mi" href="clients.html"><span class="m-ico">🏢</span>Clients</a>
+            <a class="mi" href="logins.html"><span class="m-ico">🔐</span>Logins</a>
+          </div>
+        </button>
+
+        <!-- Profile -->
+        <button class="h-btn" id="btnProfile">
+          👤 My Profile
+          <div class="menu" id="menuProfile">
+            <a class="mi" href="my-profile.html"><span class="m-ico">👤</span>Profile</a>
+            <a class="mi" href="settings.html"><span class="m-ico">⚙️</span>Settings</a>
+            <div class="mi" id="btnLogout"><span class="m-ico">🚪</span>Logout</div>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN (page content slot) ===== -->
+    <main class="main" id="pageSlot">
+      <section
+        style="background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(2,6,23,.06)">
+        <h2 style="margin:0 0 6px 0;font-weight:900">Welcome 👋</h2>
+        <p style="color:#6b7280;margin:0">This is the new unified layout. Add your dashboard widgets here.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/layout.js"></script>
+  <script>
+    // highlight the correct item in the sidebar
+    window.DHI.setActive('dashboard');
+
+    // (Optional) page-specific JS for dashboard goes here.
+    // Example: handle globalSearch input if you want to react to it:
+    // document.getElementById('globalSearch').addEventListener('input', e => console.log(e.target.value));
+  </script>
+</body>
+
+</html>

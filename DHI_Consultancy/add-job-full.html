@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DHI Consultancy — Add Job</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #fff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #3b82f6;
+      --primary-600: #2563eb;
+      --ring: #bfdbfe;
+      --sidebar: #0b1220;
+      --sidebar-muted: #8391a7;
+      --sidebar-active: #e2e8f0
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 64px auto;
+      min-height: 100vh;
+      grid-template-areas: "sidebar header" "sidebar main"
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, .06);
+      position: sticky;
+      top: 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .brand .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: radial-gradient(110% 110% at 0% 0%, #a5b4fc 0%, #6366f1 50%, #4338ca 100%);
+      box-shadow: 0 8px 20px rgba(67, 56, 202, .35)
+    }
+
+    .brand .name {
+      font-weight: 800;
+      font-size: 18px
+    }
+
+    .nav {
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--sidebar-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .08)
+    }
+
+    .nav a.active {
+      background: linear-gradient(180deg, #1f2937, #111827);
+      color: var(--sidebar-active);
+      border-color: rgba(255, 255, 255, .18)
+    }
+
+    .nav .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .08);
+      color: #cbd5e1
+    }
+
+    .header {
+      grid-area: header;
+      background: rgba(255, 255, 255, .7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5
+    }
+
+    .header .toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .header .actions {
+      margin-left: auto;
+      display: flex;
+      gap: 10px
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit
+    }
+
+    .chip.primary {
+      background: linear-gradient(180deg, var(--primary), var(--primary-600));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, .25)
+    }
+
+    .main {
+      grid-area: main;
+      padding: 22px;
+      min-width: 0
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px
+    }
+
+    .col-3 {
+      grid-column: span 3
+    }
+
+    .col-4 {
+      grid-column: span 4
+    }
+
+    .col-5 {
+      grid-column: span 5
+    }
+
+    .col-6 {
+      grid-column: span 6
+    }
+
+    .col-7 {
+      grid-column: span 7
+    }
+
+    .col-8 {
+      grid-column: span 8
+    }
+
+    .col-12 {
+      grid-column: span 12
+    }
+
+    @media (max-width:1100px) {
+
+      .col-3,
+      .col-4,
+      .col-5,
+      .col-6,
+      .col-7,
+      .col-8,
+      .col-12 {
+        grid-column: 1/-1
+      }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, .08), 0 2px 6px rgba(2, 6, 23, .04);
+      overflow: hidden
+    }
+
+    .card-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-weight: 800;
+      font-size: 16px
+    }
+
+    .badge {
+      font-size: 12px;
+      color: #1e40af;
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800
+    }
+
+    .section {
+      padding: 18px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea,
+    .tags-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: .15s border-color, .15s box-shadow
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    .tags-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring)
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 18px
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .05s, box-shadow .15s
+    }
+
+    .btn:active {
+      transform: translateY(1px)
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #111827
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--primary), var(--primary-600));
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, .25)
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border: 1px dashed var(--border);
+      padding: 10px;
+      border-radius: 12px;
+      background: #fafafa
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f3f4f6;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    .tag button {
+      all: unset;
+      cursor: pointer;
+      font-weight: 900;
+      color: #6b7280
+    }
+
+    .tags-input {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      min-width: 160px
+    }
+
+    .collapsed .sidebar {
+      width: 72px
+    }
+
+    .collapsed .layout {
+      grid-template-columns: 72px 1fr
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout" id="appRoot">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">DHI Consultancy</div>
+          <small class="tag">Recruitment Suite</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="dashboard.html"><span class="icon">🏠</span><span class="label">Dashboard</span></a>
+        <a href="jobs.html" class="active"><span class="icon">💼</span><span class="label">Jobs</span></a>
+        <a href="candidates.html"><span class="icon">👥</span><span class="label">Candidates</span></a>
+        <a href="view-applications.html"><span class="icon">👁️</span><span class="label"> Applications</span></a>
+        <a href="interviews.html"><span class="icon">📅</span><span class="label">Interviews</span></a>
+        <a href="reports.html"><span class="icon">📊</span><span class="label">Reports</span></a>
+      </nav>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <button class="toggle" id="collapseBtn" title="Collapse sidebar">≡</button>
+      <div class="actions">
+        <a class="chip" href="candidates.html">Add Candidate</a>
+        <a class="chip" href="recruiters.html">Add Recruiter</a>
+        <a class="chip primary" href="add-job-full.html">Add Job</a>
+        <button class="chip" id="logoutBtn" title="Logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Basic Job Info -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <h3>Basic Job Info</h3><span class="badge" id="jobIdBadge">JOB — …</span>
+        </div>
+        <div class="section">
+          <div class="grid">
+            <div class="field col-7">
+              <label for="jobTitle">Job Title *</label>
+              <input id="jobTitle" type="text" placeholder="Customer Care Executive" required />
+            </div>
+            <div class="field col-5">
+              <label for="companyName">Company *</label>
+              <input id="companyName" type="text" placeholder="Altruist Technologies Private Limited" required />
+            </div>
+            <div class="field col-3">
+              <label for="jobStatus">Status *</label>
+              <select id="jobStatus" required>
+                <option value="" disabled selected>Select status</option>
+                <option>Published</option>
+                <option>Draft</option>
+                <option>On Hold</option>
+                <option>Closed</option>
+              </select>
+            </div>
+            <div class="field col-3">
+              <label for="openings">Openings *</label>
+              <input id="openings" type="number" min="1" step="1" placeholder="25" required />
+            </div>
+            <div class="field col-3">
+              <label for="jobType">Type *</label>
+              <select id="jobType" required>
+                <option value="" disabled selected>Select type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Contract</option>
+                <option>Internship</option>
+              </select>
+            </div>
+            <div class="field col-3">
+              <label for="workMode">Work Mode *</label>
+              <select id="workMode" required>
+                <option value="" disabled selected>Select mode</option>
+                <option>on-site</option>
+                <option>hybrid</option>
+                <option>remote</option>
+              </select>
+            </div>
+            <div class="field col-4">
+              <label for="hiringNeed">Hiring Need *</label>
+              <select id="hiringNeed" required>
+                <option value="" disabled selected>Select</option>
+                <option>Immediate</option>
+                <option>Urgent</option>
+                <option>Standard</option>
+              </select>
+            </div>
+            <div class="field col-8">
+              <label for="workAddress">Work Location (Full Address)</label>
+              <input id="workAddress" type="text"
+                placeholder="No 23 & 24, Hosur Rd, Bommanahalli, Bengaluru, Karnataka 560068" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compensation -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <h3>Compensation</h3>
+        </div>
+        <div class="section">
+          <div class="grid">
+            <div class="field col-4"><label for="salaryMin">Salary Min (₹/month) *</label><input id="salaryMin"
+                type="number" min="0" step="500" placeholder="17000" required /></div>
+            <div class="field col-4"><label for="salaryMax">Salary Max (₹/month) *</label><input id="salaryMax"
+                type="number" min="0" step="500" placeholder="20000" required /></div>
+            <div class="field col-4"><label for="commission">Commission (₹ per joining)</label><input id="commission"
+                type="number" min="0" step="100" placeholder="2100" /></div>
+            <div class="field col-4"><label for="tenureDays">Tenure (Days)</label><input id="tenureDays" type="number"
+                min="0" step="1" placeholder="90" /></div>
+            <div class="field col-4"><label for="shiftTimings">Shift Timings</label>
+              <select id="shiftTimings">
+                <option value="" disabled selected>Select</option>
+                <option>Day Shifts</option>
+                <option>Night Shifts</option>
+                <option>Rotational Shifts</option>
+              </select>
+            </div>
+            <div class="field col-4"><label for="allowances">Allowances (optional)</label><input id="allowances"
+                type="text" placeholder="Night Shift Allowance, Split Shift Allowance" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Job Description -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <h3>Job Description</h3>
+        </div>
+        <div class="section">
+          <div class="grid">
+            <div class="field col-12"><label for="roleOverview">Role Overview</label><textarea id="roleOverview"
+                placeholder="Describe the role overview..."></textarea></div>
+            <div class="field col-12"><label for="keyResponsibilities">Key Responsibilities</label>
+              <textarea id="keyResponsibilities" placeholder="Handle inbound calls...
+Identify and resolve customer issues...
+Maintain accurate records..."></textarea>
+              <span class="hint">Use new lines for bullet points.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Details & Job Info -->
+      <section class="grid" style="margin-bottom:16px">
+        <div class="card col-7">
+          <div class="card-header">
+            <h3>Company Details</h3>
+          </div>
+          <div class="section">
+            <div class="grid">
+              <div class="field col-12"><label for="companyAddress">Address</label>
+                <textarea id="companyAddress" placeholder="No 23 & 24, Hosur Rd, Bommanahalli
+Bengaluru, Karnataka
+PIN: 560068"></textarea>
+              </div>
+              <div class="field col-12"><label for="mapLink">Map Link (optional)</label><input id="mapLink" type="text"
+                  placeholder="Google Maps URL" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card col-5">
+          <div class="card-header">
+            <h3>Job Information</h3>
+          </div>
+          <div class="section">
+            <div class="grid">
+              <div class="field col-6"><label for="postedOn">Posted On *</label><input id="postedOn" type="date"
+                  required /></div>
+              <div class="field col-6"><label for="lastUpdated">Last Updated *</label><input id="lastUpdated"
+                  type="date" required /></div>
+              <div class="field col-12"><label for="category">Category</label>
+                <select id="category">
+                  <option value="" disabled selected>Select category</option>
+                  <option>BPO</option>
+                  <option>Sales</option>
+                  <option>Customer Support</option>
+                  <option>Operations</option>
+                  <option>IT / Tech</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Requirements -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <h3>Skills & Requirements</h3>
+        </div>
+        <div class="section">
+          <div class="grid">
+            <div class="field col-12"><label>Required Skills</label>
+              <div class="tags" id="reqSkillsBox"><input class="tags-input" id="reqSkillsInput" type="text"
+                  placeholder="Communication, Customer Handling, Problem-Solving, Time Management" /></div>
+              <input type="hidden" id="reqSkillsHidden" />
+            </div>
+            <div class="field col-12"><label>Preferred Skills</label>
+              <div class="tags" id="prefSkillsBox"><input class="tags-input" id="prefSkillsInput" type="text"
+                  placeholder="Technical Knowledge, Sales Orientation" /></div>
+              <input type="hidden" id="prefSkillsHidden" />
+            </div>
+            <div class="field col-12"><label>Nice to Have</label>
+              <div class="tags" id="niceSkillsBox"><input class="tags-input" id="niceSkillsInput" type="text"
+                  placeholder="Prior sales experience" /></div>
+              <input type="hidden" id="niceSkillsHidden" />
+            </div>
+            <div class="field col-4"><label for="expMin">Experience Min (years)</label><input id="expMin" type="number"
+                min="0" step="0.5" placeholder="0" /></div>
+            <div class="field col-4"><label for="expMax">Experience Max (years)</label><input id="expMax" type="number"
+                min="0" step="0.5" placeholder="4" /></div>
+            <div class="field col-4"><label for="education">Education</label>
+              <select id="education">
+                <option value="" disabled selected>Select education</option>
+                <option>Graduation (10+2+3)</option>
+                <option>12th Pass</option>
+                <option>Diploma</option>
+                <option>Post Graduation</option>
+                <option>Not Mandatory</option>
+              </select>
+            </div>
+            <div class="field col-4"><label for="ageMin">Age Min</label><input id="ageMin" type="number" min="0"
+                step="1" placeholder="18" /></div>
+            <div class="field col-4"><label for="ageMax">Age Max</label><input id="ageMax" type="number" min="0"
+                step="1" placeholder="30" /></div>
+            <div class="field col-4"><label>Languages Required</label>
+              <div class="tags" id="langBox"><input class="tags-input" id="langInput" type="text"
+                  placeholder="English, Tamil, Hindi, Kannada, Malayalam" /></div>
+              <input type="hidden" id="langHidden" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEO -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <h3>SEO Keywords</h3>
+        </div>
+        <div class="section">
+          <div class="field">
+            <div class="tags" id="seoBox"><input class="tags-input" id="seoInput" type="text"
+                placeholder="Airtel Black Customer Care Executive, Customer Support Executive Airtel, ..." /></div>
+            <input type="hidden" id="seoHidden" />
+            <span class="hint">Press Enter or comma to add.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="actions">
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+          <button class="btn btn-primary" id="saveBtn">Save Job</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Auth guard + layout bits
+    if (sessionStorage.getItem('dhi_auth') !== 'ok') { window.location.replace('login.html'); }
+    const appRoot = document.getElementById('appRoot');
+    document.getElementById('collapseBtn').addEventListener('click', () => appRoot.classList.toggle('collapsed'));
+    document.getElementById('logoutBtn').addEventListener('click', () => { sessionStorage.removeItem('dhi_auth'); location.replace('login.html'); });
+    const $ = s => document.querySelector(s);
+
+    // Job ID + dates
+    const jobIdBadge = $('#jobIdBadge'), postedOn = $('#postedOn'), lastUpdated = $('#lastUpdated');
+    function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function genJobId() { const d = new Date(); return `JOB-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.floor(Math.random() * 9000) + 1000}`; }
+    function initSystem() { jobIdBadge.textContent = genJobId(); postedOn.value = todayISO(); lastUpdated.value = todayISO(); }
+    initSystem();
+
+    // simple tag controls
+    function tagsControl(boxSel, inputSel, hiddenSel) {
+      const box = $(boxSel), input = $(inputSel), hidden = $(hiddenSel); let tags = [];
+      function render() {
+        [...box.querySelectorAll('.tag')].forEach(t => t.remove());
+        tags.forEach((t, i) => { const el = document.createElement('span'); el.className = 'tag'; el.innerHTML = `<span>${t}</span><button aria-label="Remove" data-i="${i}">×</button>`; box.insertBefore(el, input); });
+        hidden.value = tags.join(', ');
+      }
+      function addFromText(text) { text.split(',').map(x => x.trim()).filter(Boolean).forEach(v => { if (!tags.includes(v) && tags.length < 60) tags.push(v); }); render(); }
+      input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); const v = input.value.trim(); if (v) addFromText(v); input.value = ''; } else if (e.key === 'Backspace' && !input.value && tags.length) { tags.pop(); render(); } });
+      box.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const i = +e.target.dataset.i; tags.splice(i, 1); render(); } });
+      return { set: (arr) => { tags = [...arr]; render(); } };
+    }
+    const req = tagsControl('#reqSkillsBox', '#reqSkillsInput', '#reqSkillsHidden');
+    const pref = tagsControl('#prefSkillsBox', '#prefSkillsInput', '#prefSkillsHidden');
+    const nice = tagsControl('#niceSkillsBox', '#niceSkillsInput', '#niceSkillsHidden');
+    const lang = tagsControl('#langBox', '#langInput', '#langHidden');
+    const seo = tagsControl('#seoBox', '#seoInput', '#seoHidden');
+    req.set(['Communication', 'Customer Handling', 'Problem-Solving', 'Time Management']);
+    pref.set(['Technical Knowledge', 'Sales Orientation']);
+    nice.set(['Prior sales experience']);
+    lang.set(['English', 'Tamil', 'Hindi', 'Kannada', 'Malayalam']);
+
+    // Save + Clear
+    const saveBtn = $('#saveBtn'), clearBtn = $('#clearBtn');
+    function push(key, obj) { try { const arr = JSON.parse(localStorage.getItem(key) || '[]'); arr.unshift(obj); localStorage.setItem(key, JSON.stringify(arr)); } catch { localStorage.setItem(key, JSON.stringify([obj])); } }
+
+    saveBtn.addEventListener('click', () => {
+      // basic validation
+      const reqIds = ['jobTitle', 'companyName', 'jobStatus', 'openings', 'jobType', 'workMode', 'hiringNeed', 'salaryMin', 'salaryMax', 'postedOn', 'lastUpdated'];
+      for (const id of reqIds) { const el = $(`#${id}`); if (!el || !el.value) { alert('Please complete required fields.'); el && el.focus(); return; } }
+
+      const payload = {
+        id: jobIdBadge.textContent,
+        title: $('#jobTitle').value.trim(),
+        company: $('#companyName').value.trim(),
+        location: $('#workAddress').value.trim(),
+        status: $('#jobStatus').value,
+        type: $('#jobType').value,
+        mode: $('#workMode').value.toLowerCase(),
+        openings: Number($('#openings').value || 1),
+        postedOn: $('#postedOn').value,
+        lastUpdated: $('#lastUpdated').value,
+        hiringNeed: $('#hiringNeed').value,
+        salaryMin: Number($('#salaryMin').value || 0),
+        salaryMax: Number($('#salaryMax').value || 0),
+        commission: Number($('#commission').value || 0),
+        tenureDays: Number($('#tenureDays').value || 0),
+        shiftTimings: $('#shiftTimings').value,
+        allowances: $('#allowances').value.trim(),
+        roleOverview: $('#roleOverview').value.trim(),
+        responsibilities: $('#keyResponsibilities').value.trim(),
+        companyAddress: $('#companyAddress').value.trim(),
+        mapLink: $('#mapLink').value.trim(),
+        category: $('#category').value,
+        expMin: Number($('#expMin').value || 0),
+        expMax: Number($('#expMax').value || 0),
+        education: $('#education').value,
+        ageMin: Number($('#ageMin').value || 0),
+        ageMax: Number($('#ageMax').value || 0),
+        requiredSkills: $('#reqSkillsHidden').value,
+        preferredSkills: $('#prefSkillsHidden').value,
+        niceSkills: $('#niceSkillsHidden').value,
+        languages: $('#langHidden').value,
+        seo: $('#seoHidden').value
+      };
+
+      // persist and redirect back to jobs list
+      push('dhi_jobs', payload);
+      // (if jobs.html is already open elsewhere, it will refresh itself via 'dhi:jobs:changed')
+      try { window.dispatchEvent(new CustomEvent('dhi:jobs:changed')); } catch { }
+      alert('✅ Job saved (demo). Redirecting to Jobs list…');
+      location.href = 'jobs.html';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      document.querySelectorAll('input,textarea,select').forEach(el => { if (el.type !== 'hidden') { el.value = ''; } });
+      initSystem();
+    });
+  </script>
+</body>
+
+</html>

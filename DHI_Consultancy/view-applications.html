@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DHI Consultancy — Applications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #3b82f6;
+      --primary-600: #2563eb;
+      --ring: #bfdbfe;
+      --sidebar: #0b1220;
+      --sidebar-muted: #8391a7;
+      --sidebar-active: #e2e8f0;
+      --orange: #f97316;
+      --orange-600: #ea580c;
+      --green: #16a34a;
+      --red: #e11d48;
+      --violet: #9333ea;
+      --blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 64px auto;
+      min-height: 100vh;
+      grid-template-areas: "sidebar header" "sidebar main"
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, .06);
+      position: sticky;
+      top: 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .brand .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: radial-gradient(110% 110% at 0% 0%, #a5b4fc 0%, #6366f1 50%, #4338ca 100%);
+      box-shadow: 0 8px 20px rgba(67, 56, 202, .35)
+    }
+
+    .brand .name {
+      font-weight: 800;
+      font-size: 18px
+    }
+
+    .nav {
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--sidebar-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .08)
+    }
+
+    .nav a.active {
+      background: linear-gradient(180deg, #1f2937, #111827);
+      color: var(--sidebar-active);
+      border-color: rgba(255, 255, 255, .18)
+    }
+
+    .nav .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .08);
+      color: #cbd5e1
+    }
+
+    .header {
+      grid-area: header;
+      background: rgba(255, 255, 255, .7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5
+    }
+
+    .header .toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .header .right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 320px
+    }
+
+    .search input {
+      border: 0;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      font-size: 14px
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .btn-outline-orange {
+      border: 1px solid #fdba74;
+      background: #fff;
+      color: var(--orange-600)
+    }
+
+    .btn-outline-orange:hover {
+      background: #fff7ed
+    }
+
+    .main {
+      grid-area: main;
+      padding: 22px;
+      min-width: 0
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0
+    }
+
+    .page-sub {
+      color: #6b7280;
+      margin-top: 6px
+    }
+
+    /* Filters row */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0
+    }
+
+    .control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 180px
+    }
+
+    .control select,
+    .control input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      width: 100%
+    }
+
+    .control .icon {
+      opacity: .7
+    }
+
+    /* Table */
+    .table {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, .06), 0 2px 6px rgba(2, 6, 23, .04);
+      overflow: hidden
+    }
+
+    .thead {
+      position: sticky;
+      top: 64px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      z-index: 2
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 2fr 2fr 2fr 2fr 1.4fr 1.2fr 1.2fr;
+      gap: 12px;
+      padding: 14px 16px;
+      align-items: center
+    }
+
+    .row.alt {
+      background: #fff
+    }
+
+    .th {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 800;
+      text-transform: uppercase
+    }
+
+    .cell {
+      font-size: 14px
+    }
+
+    .name {
+      font-weight: 800
+    }
+
+    .muted {
+      color: #6b7280
+    }
+
+    .ellipsis {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .email a {
+      color: #ea580c;
+      text-decoration: underline;
+      cursor: pointer
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid transparent
+    }
+
+    .chip.applied {
+      background: #e6f0ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe
+    }
+
+    .chip.interview {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border-color: #e9d5ff
+    }
+
+    .chip.offer {
+      background: #e8fdf3;
+      color: #15803d;
+      border-color: #bbf7d0
+    }
+
+    .chip.rejected {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fecdd3
+    }
+
+    .chip.joined {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0
+    }
+
+    .btn-view {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #ea580c;
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .btn-view:hover {
+      background: #fff7ed
+    }
+
+    .kebab {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      cursor: pointer
+    }
+
+    .tbody .row:hover {
+      background: #f8fafc
+    }
+
+    /* Pagination */
+    .table-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #fff;
+      border-top: 1px solid var(--border)
+    }
+
+    .pager {
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .page-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .page-btn.active {
+      background: #fb923c;
+      color: #fff;
+      border-color: #fb923c
+    }
+
+    .page-btn.ghost {
+      opacity: .8
+    }
+
+    /* Tooltip for copied email */
+    .tooltip {
+      position: fixed;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #111827;
+      color: #fff;
+      font-size: 12px;
+      display: none;
+      z-index: 40;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .25)
+    }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 60
+    }
+
+    .modal {
+      width: min(920px, 96vw);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+      margin-top: 38px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .modal .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #fff
+    }
+
+    .modal .title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0
+    }
+
+    .modal .sub {
+      display: flex;
+      gap: 12px;
+      color: #475569;
+      font-weight: 700
+    }
+
+    .modal .closeX {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: 0;
+      background: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      color: #64748b
+    }
+
+    .modal .body {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: #fff
+    }
+
+    .rail {
+      display: flex;
+      justify-content: center
+    }
+
+    .rail .line {
+      width: 4px;
+      background: linear-gradient(180deg, #fb923c, #f97316);
+      border-radius: 999px
+    }
+
+    .panel {
+      background: #eaf3ff60;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 18px
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 900
+    }
+
+    .panel h4 {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      font-weight: 900
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="time"],
+    input[type="date"],
+    select,
+    textarea {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: .15s border-color, .15s box-shadow;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring)
+    }
+
+    .toggle {
+      display: inline-flex;
+      border: 1px solid #fde68a;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .toggle button {
+      padding: 10px 14px;
+      border: 0;
+      background: #fff;
+      color: #111827;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .toggle button.active {
+      background: linear-gradient(180deg, #fb923c, #f97316);
+      color: #fff
+    }
+
+    .inline {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px
+    }
+
+    .tagbox {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border: 1px dashed var(--border);
+      padding: 10px;
+      border-radius: 12px;
+      background: #fafafa
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f3f4f6;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    .tag button {
+      all: unset;
+      cursor: pointer;
+      font-weight: 900;
+      color: #6b7280
+    }
+
+    .tags-input {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      min-width: 160px
+    }
+
+    .modal .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: #fff
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800
+    }
+
+    .btn-orange {
+      border: 0;
+      background: linear-gradient(180deg, #fb923c, #f97316);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(249, 115, 22, .25);
+      cursor: pointer
+    }
+
+    .btn-orange:active {
+      transform: translateY(1px)
+    }
+
+    .collapsed .sidebar {
+      width: 72px
+    }
+
+    .collapsed .layout {
+      grid-template-columns: 72px 1fr
+    }
+
+    .collapsed .brand .name,
+    .collapsed .nav .label {
+      display: none
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout" id="appRoot">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">DHI Consultancy</div><small class="tag">Recruitment Suite</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="view-applications.html" class="active"><span class="icon">👁️</span><span class="label">
+            Applications</span></a>
+        <a href="dashboard.html"><span class="icon">👥</span><span class="label">Add Candidate</span></a>
+        <a href="add-recruiter.html"><span class="icon">🧑‍💼</span><span class="label">Add Recruiter</span></a>
+        <a href="add-job.html"><span class="icon">🧾</span><span class="label">Add Job</span></a>
+      </nav>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <button class="toggle" id="collapseBtn" title="Collapse sidebar">≡</button>
+      <div class="right">
+        <div class="search"><span>🔎</span><input id="searchInput" placeholder="Search Applications..." /></div>
+        <button class="btn btn-outline-orange" id="btnExport">＋ Download Excel</button>
+        <button class="btn" id="logoutBtn" title="Logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Applications</h1>
+          <div class="page-sub">Manage and track candidate applications efficiently</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters">
+        <div class="control"><span class="icon">🧾</span>
+          <select id="filterJob">
+            <option value="">All Jobs</option>
+          </select>
+        </div>
+        <div class="control"><span class="icon">✔️</span>
+          <select id="filterStatus">
+            <option value="">All Status</option>
+            <option>Applied</option>
+            <option>Interview Scheduled</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+            <option>Joined</option>
+          </select>
+        </div>
+        <div class="control"><span class="icon">👤</span>
+          <select id="filterRecruiter">
+            <option value="">All Recruiters</option>
+          </select>
+        </div>
+        <div class="control"><span class="icon">📅</span><input id="filterFrom" type="date" placeholder="dd/mm/yyyy" />
+        </div>
+        <div class="control"><span class="icon">📅</span><input id="filterTo" type="date" placeholder="dd/mm/yyyy" />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <section class="table" aria-label="Applications table">
+        <div class="thead row">
+          <div class="th">Candidate Name</div>
+          <div class="th">Status</div>
+          <div class="th">Sourced By</div>
+          <div class="th">Applied On</div>
+          <div class="th">Interview Date</div>
+          <div class="th">Interview</div>
+          <div class="th">Actions</div>
+        </div>
+        <div class="tbody" id="tableBody"></div>
+        <div class="table-foot">
+          <div id="countText" class="muted">Showing 0 of 0 applications</div>
+          <div class="pager" id="pager"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip">Copied</div>
+
+  <!-- Modal: Schedule Interview -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <button class="closeX" id="closeX" aria-label="Close">✕</button>
+      <div class="head">
+        <div>
+          <h2 class="title" id="modalTitle">Schedule Interview</h2>
+          <div class="sub">
+            <span id="modalCandidate">—</span>
+            <span>•</span>
+            <span id="modalJob">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="rail">
+          <div class="line"></div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>R1 Interview</h3>
+            <h4>Schedule Interview</h4>
+
+            <div class="field" style="margin:10px 0 6px">
+              <label>Interview Type <span style="color:#ef4444">*</span></label>
+              <div class="toggle" id="typeToggle">
+                <button type="button" data-val="Offline" class="active">Offline</button>
+                <button type="button" data-val="Online">Online</button>
+              </div>
+            </div>
+
+            <div class="grid" style="margin-top:8px">
+              <div class="field">
+                <label>Interview Date <span style="color:#ef4444">*</span></label>
+                <input type="date" id="ivDate" required />
+              </div>
+              <div class="field"></div>
+
+              <div class="field">
+                <label>Start Time <span style="color:#ef4444">*</span></label>
+                <input type="time" id="startTime" required />
+              </div>
+              <div class="field">
+                <label>End Time <span style="color:#ef4444">*</span></label>
+                <input type="time" id="endTime" required />
+              </div>
+
+              <div class="field">
+                <label>Interviewer</label>
+                <select id="interviewer">
+                  <option>Round 1 - Chennai Franchise</option>
+                  <option>Round 1 - Bangalore HM</option>
+                  <option>Round 2 - Ops Lead</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Additional Interviewers</label>
+                <div class="tagbox" id="ivBox">
+                  <input class="tags-input" id="ivInput" type="email" placeholder="Enter email address" />
+                  <button type="button" id="ivAdd" class="btn btn-outline-orange" title="Add">＋</button>
+                </div>
+              </div>
+
+              <div class="field" style="grid-column:1/-1">
+                <label>Interview Location <span style="color:#ef4444">*</span></label>
+                <input type="text" id="ivLocation"
+                  placeholder="AKR Infinity, 3rd Floor, Sy No. 113, Hosur Rd, Krishna Reddy Ind..." />
+                <div class="note">Please provide the complete address including building name, floor, and room number if
+                  applicable.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <button class="btn-ghost" id="cancelBtn">Cancel</button>
+        <div class="inline">
+          <button class="btn-orange" id="scheduleBtn">Schedule Interview</button>
+          <button class="btn-ghost" id="closeBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Auth Guard ---------- */
+    if (sessionStorage.getItem('dhi_auth') !== 'ok') { window.location.replace('login.html'); }
+
+    /* ---------- Layout ---------- */
+    const appRoot = document.getElementById('appRoot');
+    document.getElementById('collapseBtn').addEventListener('click', () => appRoot.classList.toggle('collapsed'));
+    document.getElementById('logoutBtn').addEventListener('click', () => { sessionStorage.removeItem('dhi_auth'); window.location.replace('login.html'); });
+
+    const $ = s => document.querySelector(s); const $$ = s => document.querySelectorAll(s);
+
+    /* ---------- Demo Data ---------- */
+    const data = [
+      { id: 'APP-001', candidateName: 'Poojashree.sr', status: 'Applied', recruiter: 'Gokulakrishna.v', appliedOn: '2025-11-02', interviewDate: 'N/A', job: 'Customer Support Executive – SBI Process', email: 'poojashree@gmail.com', phone: '7483434190' },
+      { id: 'APP-002', candidateName: 'Sanjana A', status: 'Applied', recruiter: 'Gokulakrishna.v', appliedOn: '2025-11-02', interviewDate: 'N/A', job: 'Customer Support Executive – SBI Process', email: 'sanjanayalawar2@gmail.com', phone: '7795442468' },
+      { id: 'APP-003', candidateName: 'Manisha G', status: 'Interview Scheduled', recruiter: 'Surya K', appliedOn: '2025-11-01', interviewDate: '2025-11-03', job: 'Customer Care – Airtel Black', email: 'manishagandhi4502@gmail.com', phone: '9843025914' },
+      { id: 'APP-004', candidateName: 'Dhinesh T', status: 'Interview Scheduled', recruiter: 'Surya K', appliedOn: '2025-11-01', interviewDate: '2025-11-03', job: 'Customer Care – Airtel Black', email: 'dhinesh.t2003@gmail.com', phone: '9360848588' },
+      { id: 'APP-005', candidateName: 'Shafeek Ahamed', status: 'Interview Scheduled', recruiter: 'Nandhini Kumaravel', appliedOn: '2025-10-31', interviewDate: '2025-10-31', job: 'Customer Support Executive', email: 'shafeekibrahim2000@gmail.com', phone: '9442554103' },
+    ];
+
+    /* ---------- Filters populate ---------- */
+    const filterJob = $('#filterJob'), filterRecruiter = $('#filterRecruiter');
+    [...new Set(data.map(d => d.job))].forEach(j => { const o = document.createElement('option'); o.textContent = j; filterJob.appendChild(o); });
+    [...new Set(data.map(d => d.recruiter))].forEach(r => { const o = document.createElement('option'); o.textContent = r; filterRecruiter.appendChild(o); });
+
+    /* ---------- Render Table ---------- */
+    const tableBody = $('#tableBody'); const pager = $('#pager'); const countText = $('#countText');
+    const pageSize = 10; let currentPage = 1;
+
+    const statusClass = (s) => {
+      switch (s) {
+        case 'Applied': return 'chip applied';
+        case 'Interview Scheduled': return 'chip interview';
+        case 'Offer': return 'chip offer';
+        case 'Rejected': return 'chip rejected';
+        case 'Joined': return 'chip joined';
+        default: return 'chip';
+      }
+    }
+
+    function matchesFilters(row) {
+      const q = ($('#searchInput').value || '').toLowerCase().trim();
+      const byJob = !filterJob.value || row.job === filterJob.value;
+      const byStatus = !$('#filterStatus').value || row.status === $('#filterStatus').value;
+      const byRecruiter = !filterRecruiter.value || row.recruiter === filterRecruiter.value;
+      const from = $('#filterFrom').value ? new Date($('#filterFrom').value) : null;
+      const to = $('#filterTo').value ? new Date($('#filterTo').value) : null;
+      const d = new Date(row.appliedOn);
+      const byDate = (!from || d >= from) && (!to || d <= to);
+
+      const text = (row.candidateName + ' ' + row.email + ' ' + row.phone + ' ' + row.job).toLowerCase();
+      const bySearch = !q || text.includes(q);
+      return byJob && byStatus && byRecruiter && byDate && bySearch;
+    }
+
+    function render() {
+      const filtered = data.filter(matchesFilters);
+      const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      currentPage = Math.min(currentPage, pages);
+
+      tableBody.innerHTML = '';
+      const start = (currentPage - 1) * pageSize, end = start + pageSize;
+
+      filtered.slice(start, end).forEach((r, i) => {
+        const row = document.createElement('div'); row.className = 'row alt';
+        row.innerHTML = `
+        <div class="cell name">${r.candidateName}</div>
+        <div class="cell"><span class="${statusClass(r.status)}">${r.status}</span></div>
+        <div class="cell">${r.recruiter}</div>
+        <div class="cell">${fmtDate(r.appliedOn)}</div>
+        <div class="cell">${r.interviewDate === 'N/A' ? 'N/A' : fmtDate(r.interviewDate)}</div>
+        <div class="cell"><button class="btn-view" data-id="${r.id}">👁 View</button></div>
+        <div class="cell"><div class="kebab" title="More">⋯</div></div>
+      `;
+        tableBody.appendChild(row);
+      });
+
+      // pager
+      pager.innerHTML = '';
+      const addBtn = (label, active = false, disabled = false, onClick = () => { }) => {
+        const b = document.createElement('button');
+        b.className = 'page-btn' + (active ? ' active' : '') + (disabled ? ' ghost' : '');
+        b.textContent = label; if (!disabled) b.addEventListener('click', onClick);
+        pager.appendChild(b);
+      }
+      addBtn('‹', false, currentPage === 1, () => { currentPage--; render(); });
+      for (let p = 1; p <= pages && p <= 6; p++) { // compact demo pager
+        addBtn(String(p), p === currentPage, false, () => { currentPage = p; render(); });
+      }
+      if (pages > 6) { addBtn('…', true, true); addBtn(String(pages), pages === currentPage, false, () => { currentPage = pages; render(); }); }
+      addBtn('›', false, currentPage === pages, () => { currentPage++; render(); });
+
+      countText.textContent = `Showing ${Math.min(end, filtered.length)} of ${filtered.length} applications`;
+    }
+
+    function fmtDate(iso) {
+      const d = new Date(iso + 'T00:00:00'); const opts = { month: 'short', day: 'numeric', year: 'numeric' };
+      return d.toLocaleDateString(undefined, opts);
+    }
+
+    /* ---------- Email copy tooltip (in case you add email column later) ---------- */
+    const tooltip = $('#tooltip');
+    function showTip(x, y, text = 'Copied') {
+      tooltip.textContent = text; tooltip.style.left = `${x}px`; tooltip.style.top = `${y}px`; tooltip.style.display = 'block';
+      setTimeout(() => tooltip.style.display = 'none', 1000);
+    }
+
+    /* ---------- Filters / search listeners ---------- */
+    ['filterJob', 'filterStatus', 'filterRecruiter', 'filterFrom', 'filterTo', 'searchInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { currentPage = 1; render(); });
+    });
+
+    /* ---------- Export (CSV) ---------- */
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const rows = data.filter(matchesFilters);
+      const head = ['Candidate Name', 'Status', 'Recruiter', 'Applied On', 'Interview Date', 'Job', 'Email', 'Phone'];
+      const csv = [head.join(',')].concat(rows.map(r => [
+        q(r.candidateName), q(r.status), q(r.recruiter), q(r.appliedOn), q(r.interviewDate), q(r.job), q(r.email), q(r.phone)
+      ].join(','))).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' }); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'applications.csv'; a.click(); URL.revokeObjectURL(url);
+    });
+    const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
+
+    /* ---------- Modal: Schedule Interview ---------- */
+    const overlay = $('#overlay'), closeX = $('#closeX'), closeBtn = $('#closeBtn'), cancelBtn = $('#cancelBtn'), scheduleBtn = $('#scheduleBtn');
+    const modalCandidate = $('#modalCandidate'), modalJob = $('#modalJob');
+    const ivDate = $('#ivDate'), startTime = $('#startTime'), endTime = $('#endTime'), ivLocation = $('#ivLocation');
+    const typeToggle = $('#typeToggle'); let interviewType = 'Offline';
+
+    typeToggle.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        interviewType = e.target.dataset.val;
+        [...typeToggle.children].forEach(b => b.classList.remove('active')); e.target.classList.add('active');
+      }
+    });
+
+    // tags for additional interviewers
+    const ivBox = $('#ivBox'); const ivInput = $('#ivInput'); const ivAdd = $('#ivAdd'); let ivTags = [];
+    function renderTags() {
+      [...ivBox.querySelectorAll('.tag')].forEach(t => t.remove());
+      ivTags.forEach((t, i) => { const el = document.createElement('span'); el.className = 'tag'; el.innerHTML = `<span>${t}</span><button data-i="${i}">×</button>`; ivBox.insertBefore(el, ivInput); });
+    }
+    ivAdd.addEventListener('click', () => { const v = ivInput.value.trim(); if (v) { ivTags.push(v); ivInput.value = ''; renderTags(); } });
+    ivBox.addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') { const i = +e.target.dataset.i; ivTags.splice(i, 1); renderTags(); } });
+    ivInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ivAdd.click(); } });
+
+    function openModal(row) {
+      modalCandidate.textContent = row.candidateName;
+      modalJob.textContent = row.job;
+      overlay.style.display = 'flex';
+      // defaults
+      ivDate.value = ''; startTime.value = ''; endTime.value = ''; ivLocation.value = '';
+      interviewType = 'Offline';[...typeToggle.children].forEach(b => b.classList.remove('active')); typeToggle.children[0].classList.add('active');
+      ivTags = []; renderTags();
+    }
+    function closeModal() { overlay.style.display = 'none'; }
+
+    closeX.addEventListener('click', closeModal); closeBtn.addEventListener('click', closeModal); cancelBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+
+    tableBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-view');
+      if (btn) { const id = btn.dataset.id; const row = data.find(r => r.id === id); if (row) openModal(row); }
+    });
+
+    scheduleBtn.addEventListener('click', () => {
+      if (!ivDate.value || !startTime.value || !endTime.value || !ivLocation.value) {
+        alert('Please fill all required fields (Interview Type, Date, Start/End Time, Location).');
+        return;
+      }
+      const payload = {
+        interviewType, date: ivDate.value, startTime: startTime.value, endTime: endTime.value,
+        interviewer: $('#interviewer').value, additionalInterviewers: ivTags, location: ivLocation.value
+      };
+      console.log('Schedule Interview payload:', payload);
+      alert('✅ Interview scheduled (demo).');
+      closeModal();
+    });
+
+    /* ---------- Init ---------- */
+    render();
+
+  </script>
+</body>
+
+</html>
